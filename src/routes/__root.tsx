@@ -13,6 +13,8 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportVibeError } from "../lib/vibe-error-reporting";
 import { Toaster } from "../components/ui/sonner";
+import { BagProvider } from "../lib/bag";
+import { BagDrawer } from "../components/bag-drawer";
 
 function NotFoundComponent() {
   return (
@@ -130,8 +132,11 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <BagProvider>
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Outlet />
+        <BagDrawer />
+      </BagProvider>
       <Toaster
         position="bottom-center"
         toastOptions={{

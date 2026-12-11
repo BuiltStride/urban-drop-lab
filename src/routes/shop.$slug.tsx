@@ -3,6 +3,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { useBag } from "@/lib/bag";
 import { getProduct, products, formatPrice } from "@/lib/products";
 import { cn } from "@/lib/utils";
 
@@ -41,6 +42,7 @@ export const Route = createFileRoute("/shop/$slug")({
 function ProductPage() {
   const product = Route.useLoaderData();
   const [size, setSize] = useState<string | null>(null);
+  const { addItem } = useBag();
   const index = products.findIndex((p) => p.id === product.id);
   const next = products[(index + 1) % products.length] ?? product;
 
@@ -129,7 +131,7 @@ function ProductPage() {
                     toast.error("Pick a size first.");
                     return;
                   }
-                  toast.success(`${product.name} · ${size} added — demo store.`);
+                  addItem(product, size);
                 }}
                 className={cn(
                   "label-xs w-full rounded-full border px-7 py-4 transition-all duration-300",
