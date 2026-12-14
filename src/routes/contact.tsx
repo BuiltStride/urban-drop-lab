@@ -3,6 +3,7 @@ import { useState, type FormEvent } from "react";
 import { PageShell } from "@/components/site-footer";
 import { ACTIVE_DROP } from "@/drops";
 import { submitLead } from "@/lib/leads";
+import { shareImageMeta } from "@/lib/share";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/contact")({
@@ -10,6 +11,14 @@ export const Route = createFileRoute("/contact")({
     meta: [
       { title: `Contact — ${ACTIVE_DROP.brand.name}` },
       { name: "description", content: `Questions about ${ACTIVE_DROP.name}, sizing or an order.` },
+      { property: "og:title", content: `Contact — ${ACTIVE_DROP.brand.name}` },
+      {
+        property: "og:description",
+        content: `Questions about ${ACTIVE_DROP.name}, sizing or an order.`,
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      ...shareImageMeta,
     ],
   }),
   component: ContactPage,

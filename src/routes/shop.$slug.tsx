@@ -4,6 +4,7 @@ import { ProductDetail } from "@/components/drop/availability-panel";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ACTIVE_DROP, formatMoney, getColorway, getProduct } from "@/drops";
+import { shareImageMeta } from "@/lib/share";
 
 export const Route = createFileRoute("/shop/$slug")({
   validateSearch: z.object({ c: z.string().optional() }),
@@ -14,7 +15,14 @@ export const Route = createFileRoute("/shop/$slug")({
     return { product, colorway: getColorway(product, deps.c) };
   },
   head: ({ loaderData }) => {
-    if (!loaderData) return { meta: [{ title: ACTIVE_DROP.brand.name }] };
+    if (!loaderData)
+      return {
+        meta: [
+          { title: ACTIVE_DROP.brand.name },
+          { name: "twitter:card", content: "summary_large_image" },
+          ...shareImageMeta,
+        ],
+      };
     const { product, colorway } = loaderData;
     const title = `${product.name}, ${colorway.name} — ${ACTIVE_DROP.brand.name}`;
     const description = `${product.description} ${formatMoney(product.price)}. ${ACTIVE_DROP.name}.`;
@@ -25,8 +33,8 @@ export const Route = createFileRoute("/shop/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:type", content: "product" },
-        { property: "og:image", content: colorway.media.plate.src },
         { name: "twitter:card", content: "summary_large_image" },
+        ...shareImageMeta,
       ],
     };
   },

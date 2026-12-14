@@ -3,6 +3,7 @@ import { Collection } from "@/components/drop/sections/collection";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ACTIVE_DROP } from "@/drops";
+import { shareImageMeta } from "@/lib/share";
 
 export const Route = createFileRoute("/drop")({
   head: () => ({
@@ -11,6 +12,9 @@ export const Route = createFileRoute("/drop")({
       { name: "description", content: ACTIVE_DROP.lede },
       { property: "og:title", content: `${ACTIVE_DROP.name} — ${ACTIVE_DROP.brand.name}` },
       { property: "og:description", content: ACTIVE_DROP.lede },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      ...shareImageMeta,
     ],
   }),
   component: DropPage,

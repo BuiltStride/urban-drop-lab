@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { PageShell } from "@/components/site-footer";
 import { ACTIVE_DROP, type PolicySlug } from "@/drops";
+import { shareImageMeta } from "@/lib/share";
 
 const SLUGS: PolicySlug[] = ["shipping", "returns", "privacy", "terms"];
 
@@ -14,6 +15,14 @@ export const Route = createFileRoute("/info/$slug")({
     meta: [
       { title: `${loaderData?.policy.title ?? "Info"} — ${ACTIVE_DROP.brand.name}` },
       { name: "description", content: loaderData?.policy.summary ?? "" },
+      {
+        property: "og:title",
+        content: `${loaderData?.policy.title ?? "Info"} — ${ACTIVE_DROP.brand.name}`,
+      },
+      { property: "og:description", content: loaderData?.policy.summary ?? "" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      ...shareImageMeta,
     ],
   }),
   component: InfoPage,
