@@ -1,143 +1,125 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { toast } from "sonner";
+import { useState, type FormEvent } from "react";
 import { PageShell } from "@/components/site-footer";
+import { ACTIVE_DROP } from "@/drops";
+import { submitLead } from "@/lib/leads";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — SUDIV" },
-      {
-        name: "description",
-        content:
-          "Questions about sizing, shipping or a sold-out piece? Write to the SUDIV studio in Lisbon — we answer every message ourselves.",
-      },
-      { property: "og:title", content: "Contact — SUDIV" },
-      {
-        property: "og:description",
-        content: "Questions about sizing, shipping or a sold-out piece? Write to the studio.",
-      },
-      { property: "og:type", content: "article" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { title: `Contact — ${ACTIVE_DROP.brand.name}` },
+      { name: "description", content: `Questions about ${ACTIVE_DROP.name}, sizing or an order.` },
     ],
   }),
   component: ContactPage,
 });
 
-const TOPICS = ["Sizing", "Shipping", "Sold out piece", "Wholesale"];
+const TOPICS = ["Sizing", "An order", "The drop", "Something else"];
+
+type Status =
+  { kind: "idle" } | { kind: "busy" } | { kind: "done" } | { kind: "error"; message: string };
 
 function ContactPage() {
-  const [topic, setTopic] = useState(TOPICS[0]);
-  const [sent, setSent] = useState(false);
+  const [topic, setTopic] = useState(TOPICS[0] ?? "");
+  const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const email = ACTIVE_DROP.site.contactEmail;
+
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    setStatus({ kind: "busy" });
+    try {
+      const res = await submitLead({
+        data: {
+          kind: "contact",
+          name: String(f.get("name") ?? ""),
+          email: String(f.get("email") ?? ""),
+          topic,
+          message: String(f.get("message") ?? ""),
+        },
+      });
+      setStatus(res.ok ? { kind: "done" } : { kind: "error", message: res.message });
+    } catch {
+      setStatus({ kind: "error", message: "Check your details and try again." });
+    }
+  };
+
+  const field =
+    "w-full border-0 border-b border-ink/30 bg-transparent py-3 text-lg text-ink placeholder:text-ink/45 focus:border-ink focus:outline-none";
 
   return (
-    <PageShell
-      eyebrow="Contact"
-      title="Say something. We read all of it."
-      lede="Sizing, shipping, a piece that sold out before you got there — write to the studio and one of us will answer."
-    >
-      <div className="mx-auto mt-20 grid w-full max-w-[1800px] gap-16 px-5 pb-24 md:grid-cols-[1.1fr_1fr] md:px-10">
-        <form
-          className="flex flex-col gap-8"
-          onSubmit={(e) => {
-            e.preventDefault();
-            setSent(true);
-            toast.success("Message queued — this is a demo store, nothing was sent.");
-          }}
-        >
-          <div className="flex flex-wrap gap-2">
-            {TOPICS.map((t) => (
-              <button
-                key={t}
-                type="button"
-                onClick={() => setTopic(t)}
-                className={
-                  "label-xs cursor-pointer rounded-full border px-4 py-2.5 transition-colors " +
-                  (topic === t
-                    ? "border-foreground bg-foreground text-background"
-                    : "border-border text-muted-foreground hover:border-foreground/50 hover:text-foreground")
-                }
-              >
-                {t}
-              </button>
-            ))}
-          </div>
-
-          <div className="grid gap-8 sm:grid-cols-2">
-            <label className="flex flex-col gap-3">
-              <span className="label-xs text-muted-foreground/70">Name</span>
-              <input
-                required
-                name="name"
-                placeholder="Your name"
-                className="w-full border-b border-border bg-transparent pb-3 text-base text-foreground placeholder:text-muted-foreground/40 focus:border-foreground focus:outline-hidden"
-              />
+    <PageShell title="Contact" lede="Sizing, an order, or anything about the drop.">
+      <div className="grid gap-16 px-5 pt-16 pb-28 md:grid-cols-12 md:px-10">
+        {status.kind === "done" ? (
+          <p role="status" className="font-head text-5xl md:col-span-7">
+            Message sent. We'll reply by email.
+          </p>
+        ) : (
+          <form onSubmit={submit} className="flex flex-col gap-8 md:col-span-7">
+            <fieldset>
+              <legend className="label-xs text-ink/70">Topic</legend>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {TOPICS.map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    aria-pressed={topic === t}
+                    onClick={() => setTopic(t)}
+                    className={cn(
+                      "label-xs cursor-pointer border px-4 py-3 transition-colors",
+                      topic === t
+                        ? "border-ink bg-ink text-ground"
+                        : "border-ink/30 text-ink hover:border-ink",
+                    )}
+                  >
+                    {t}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+            <div className="grid gap-8 sm:grid-cols-2">
+              <label className="flex flex-col gap-1">
+                <span className="label-xs text-ink/70">Name</span>
+                <input required name="name" autoComplete="name" className={field} />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="label-xs text-ink/70">Email</span>
+                <input required type="email" name="email" autoComplete="email" className={field} />
+              </label>
+            </div>
+            <label className="flex flex-col gap-1">
+              <span className="label-xs text-ink/70">Message</span>
+              <textarea required name="message" rows={5} className={cn(field, "resize-y")} />
             </label>
-            <label className="flex flex-col gap-3">
-              <span className="label-xs text-muted-foreground/70">Email</span>
-              <input
-                required
-                type="email"
-                name="email"
-                placeholder="you@email.com"
-                className="w-full border-b border-border bg-transparent pb-3 text-base text-foreground placeholder:text-muted-foreground/40 focus:border-foreground focus:outline-hidden"
-              />
-            </label>
-          </div>
-
-          <label className="flex flex-col gap-3">
-            <span className="label-xs text-muted-foreground/70">Message</span>
-            <textarea
-              required
-              name="message"
-              rows={5}
-              placeholder={`About: ${topic}`}
-              className="w-full resize-none border-b border-border bg-transparent pb-3 text-base text-foreground placeholder:text-muted-foreground/40 focus:border-foreground focus:outline-hidden"
-            />
-          </label>
-
-          <button
-            type="submit"
-            className="label-xs w-fit cursor-pointer rounded-full border border-foreground/55 px-7 py-3.5 text-foreground transition-all duration-300 hover:border-foreground hover:bg-foreground hover:text-background"
-          >
-            {sent ? "Send another" : "Send message"}
-          </button>
-        </form>
-
-        <aside className="flex flex-col gap-10 border-t border-border/60 pt-10 md:border-t-0 md:border-l md:pt-0 md:pl-14">
-          <div className="flex flex-col gap-3">
-            <span className="label-xs text-muted-foreground/60">Email</span>
-            <a
-              href="mailto:studio@sudiv.example"
-              className="font-serif text-2xl text-foreground transition-colors hover:text-accent"
+            <button
+              type="submit"
+              disabled={status.kind === "busy"}
+              className="btn-trim w-fit cursor-pointer"
             >
-              studio@sudiv.example
+              {status.kind === "busy" ? "Sending…" : "Send message"}
+            </button>
+            {status.kind === "error" ? (
+              <p role="alert" className="text-base text-ink">
+                {status.message}
+              </p>
+            ) : null}
+          </form>
+        )}
+        <aside className="md:col-span-4 md:col-start-9">
+          <h2 className="label-xs text-ink/70">Direct</h2>
+          {email ? (
+            <a
+              href={`mailto:${email}`}
+              className="mt-3 block text-xl font-semibold hover:text-trim"
+            >
+              {email}
             </a>
-          </div>
-          <div className="flex flex-col gap-3">
-            <span className="label-xs text-muted-foreground/60">Studio</span>
-            <p className="text-base leading-relaxed text-muted-foreground">
-              Rua da Prata 84
-              <br />
-              1100-052 Lisbon
-              <br />
-              Portugal
+          ) : (
+            <p className="mt-3 text-base leading-relaxed text-ink/80">
+              A direct email address will be published before launch.
             </p>
-          </div>
-          <div className="flex flex-col gap-3">
-            <span className="label-xs text-muted-foreground/60">Hours</span>
-            <p className="text-base leading-relaxed text-muted-foreground">
-              Mon – Fri, 10:00 – 18:00 WET
-              <br />
-              Replies within two working days.
-            </p>
-          </div>
-          <div className="flex flex-col gap-3">
-            <span className="label-xs text-muted-foreground/60">Shipping</span>
-            <p className="text-base leading-relaxed text-muted-foreground">
-              EU-wide, 2 – 5 days. Free over €150.
-            </p>
-          </div>
+          )}
         </aside>
       </div>
     </PageShell>

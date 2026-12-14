@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T00:00:00Z",
+  "title": "Design System: Global Intentions — Drop Storefront",
+  "extensions": {
+    "colorMeta": {
+      "ground": { "role": "neutral", "displayName": "Graphite Ground", "canonical": "#0c0c0d", "tonalRamp": ["#0c0c0d", "#151517", "#1d1d20", "#2c2c2f", "#3b3b3e", "#6e6c66", "#a7a49c", "#f2f0ea"] },
+      "ink": { "role": "neutral", "displayName": "Bone Ink", "canonical": "#f2f0ea", "tonalRamp": ["#2a2925", "#45433e", "#6e6c66", "#8d8a83", "#a7a49c", "#c4c1b9", "#dcd9d1", "#f2f0ea"] },
+      "ink-muted": { "role": "neutral", "displayName": "Warm Stone", "canonical": "#a7a49c" },
+      "destructive": { "role": "neutral", "displayName": "Error Red", "canonical": "#ff4d3d" },
+      "field-charcoal": { "role": "primary", "displayName": "Charcoal Field", "canonical": "#141416" },
+      "field-forest": { "role": "primary", "displayName": "Forest Field", "canonical": "#0b2317" },
+      "field-royal": { "role": "primary", "displayName": "Royal Field", "canonical": "#0a1650" },
+      "field-signal": { "role": "primary", "displayName": "Signal Field", "canonical": "#3d0809" },
+      "field-black": { "role": "primary", "displayName": "Black Field", "canonical": "#2c2c2f" },
+      "field-graphite": { "role": "primary", "displayName": "Graphite Field", "canonical": "#1d1714" },
+      "trim-ember": { "role": "primary", "displayName": "Ember", "canonical": "#ff5b1f", "tonalRamp": ["#3a1104", "#6b2109", "#a3330f", "#d64614", "#ff5b1f", "#ff8350", "#ffac88", "#ffd8c6"] },
+      "trim-ember-forest": { "role": "primary", "displayName": "Ember (Forest look)", "canonical": "#ff6a22" },
+      "trim-bone": { "role": "primary", "displayName": "Bone Trim", "canonical": "#f2f0ea" },
+      "on-trim-ember": { "role": "primary", "displayName": "Ember Shadow", "canonical": "#140803" },
+      "on-trim-royal": { "role": "primary", "displayName": "Royal Deep", "canonical": "#0a1a5c" },
+      "on-trim-signal": { "role": "primary", "displayName": "Signal Deep", "canonical": "#4a0809" },
+      "on-trim-black": { "role": "primary", "displayName": "Black Deep", "canonical": "#0b0b0b" }
+    },
+    "typographyMeta": {
+      "wall": { "displayName": "Wall", "purpose": "Colourway word behind the garment; rotated -90deg up the left edge under 768px. Also DROP 01 and the footer watermark." },
+      "display": { "displayName": "Display", "purpose": "Section titles." },
+      "headline": { "displayName": "Headline", "purpose": "Product names and headline-face prices." },
+      "body": { "displayName": "Body", "purpose": "Descriptions, capped at 60ch." },
+      "label-sm": { "displayName": "Label", "purpose": "Counters, prices, colourway names, buttons, ticker, size chips." },
+      "label-xs": { "displayName": "Small label", "purpose": "Nav, captions, legends, Preview price, tile state." }
+    },
+    "shadows": [
+      { "name": "floor-shadow", "value": "radial-gradient(50% 50% at 50% 50%, rgb(0 0 0 / 0.55), transparent 70%); filter: blur(6px)", "purpose": "Ellipse under every garment cut-out. The only shadow in the system." }
+    ],
+    "motion": [
+      { "name": "ease-settle", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Things arriving." },
+      { "name": "ease-exit", "value": "cubic-bezier(0.55, 0, 0.75, 0.2)", "purpose": "Things leaving (power3.in)." },
+      { "name": "ease-cinema", "value": "cubic-bezier(0.77, 0, 0.18, 1)", "purpose": "Changes of place or colour; field/trim crossfade, menu wipe, garment wipe-in." },
+      { "name": "dur-tap", "value": "0.15s", "purpose": "Taps." },
+      { "name": "dur-state", "value": "0.3s", "purpose": "Routine state changes." },
+      { "name": "dur-panel", "value": "0.55s", "purpose": "Panels, garment exit." },
+      { "name": "dur-focal", "value": "0.9s", "purpose": "Look switch focal moves and colour crossfade." },
+      { "name": "dur-intro", "value": "1.1s", "purpose": "Intro span; cues field 0.15, wall 0.3, garment 0.45, chrome 0.65, info 0.85, ticker 1.1; returning visitors x0.45." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion: reduce", "purpose": "No intro, pins, scrubs, parallax, smooth scroll or colour transition; look switch becomes a short crossfade; panels fade." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Trim Button",
+      "kind": "button",
+      "refersTo": "button-trim",
+      "description": "The single primary action per view; follows the look's trim.",
+      "html": "<button class=\"ds-btn-trim\">See availability <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-trim { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 3.25rem; padding: 0 1.75rem; background: var(--trim, #ff5b1f); color: var(--on-trim, #140803); border: 0; border-radius: 0; font-family: Archivo, ui-sans-serif, sans-serif; font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; transition: background-color 0.25s, color 0.25s; } .ds-btn-trim:hover { background: var(--ink, #f2f0ea); color: var(--ground, #0c0c0d); } .ds-btn-trim:focus-visible { outline: 2px solid var(--trim, #ff5b1f); outline-offset: 3px; } .ds-btn-trim:disabled { cursor: not-allowed; background: rgb(242 240 234 / 0.12); color: rgb(242 240 234 / 0.55); }"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary action beside a trim button.",
+      "html": "<button class=\"ds-btn-line\">Buy now</button>",
+      "css": ".ds-btn-line { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 3.25rem; padding: 0 1.5rem; background: transparent; color: var(--ink, #f2f0ea); border: 1px solid rgb(242 240 234 / 0.4); border-radius: 0; font-family: Archivo, ui-sans-serif, sans-serif; font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; transition: background-color 0.25s, color 0.25s, border-color 0.25s; } .ds-btn-line:hover { border-color: var(--ink, #f2f0ea); background: var(--ink, #f2f0ea); color: var(--ground, #0c0c0d); } .ds-btn-line:focus-visible { outline: 2px solid var(--trim, #ff5b1f); outline-offset: 3px; }"
+    },
+    {
+      "name": "Icon Square",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "Prev/next look and steppers.",
+      "html": "<button class=\"ds-icon-sq\" aria-label=\"Next look\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg></button>",
+      "css": ".ds-icon-sq { display: flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; background: transparent; color: var(--ink, #f2f0ea); border: 1px solid rgb(242 240 234 / 0.35); border-radius: 0; cursor: pointer; transition: background-color 0.25s, color 0.25s, border-color 0.25s; } .ds-icon-sq:hover { border-color: var(--ink, #f2f0ea); background: var(--ink, #f2f0ea); color: var(--ground, #0c0c0d); } .ds-icon-sq:focus-visible { outline: 2px solid var(--trim, #ff5b1f); outline-offset: 3px; }"
+    },
+    {
+      "name": "Size Chips",
+      "kind": "chip",
+      "refersTo": "size-chip",
+      "description": "Square size cells in a 5-column grid; selected fills ink.",
+      "html": "<div class=\"ds-sizes\"><button class=\"ds-size\">XS</button><button class=\"ds-size\">S</button><button class=\"ds-size is-on\" aria-checked=\"true\">M</button><button class=\"ds-size\">L</button><button class=\"ds-size\">XL</button></div>",
+      "css": ".ds-sizes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; } .ds-size { height: 3rem; background: transparent; color: var(--ink, #f2f0ea); border: 1px solid rgb(242 240 234 / 0.3); border-radius: 0; font-family: Archivo, ui-sans-serif, sans-serif; font-weight: 600; font-size: 0.8125rem; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: border-color 0.25s, background-color 0.25s, color 0.25s; } .ds-size:hover { border-color: var(--ink, #f2f0ea); } .ds-size:focus-visible { outline: 2px solid var(--trim, #ff5b1f); outline-offset: 3px; } .ds-size.is-on { background: var(--ink, #f2f0ea); color: var(--ground, #0c0c0d); border-color: var(--ink, #f2f0ea); }"
+    },
+    {
+      "name": "Header",
+      "kind": "nav",
+      "refersTo": "header",
+      "description": "Wordmark left, drop name and state centre, Menu and Bag right.",
+      "html": "<header class=\"ds-header\"><span class=\"ds-mark\"><b>GLOBAL</b><i>INTENTIONS</i></span><a class=\"ds-drop\" href=\"#\">Drop 01 <span class=\"ds-rule\"></span> <span class=\"ds-live\">Live</span></a><nav class=\"ds-nav\"><a href=\"#\">Menu</a><a href=\"#\">Bag <span class=\"ds-count\">0</span></a></nav></header>",
+      "css": ".ds-header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 5rem; padding: 0 2.5rem; background: rgb(12 12 13 / 0.92); border-bottom: 1px solid rgb(242 240 234 / 0.14); color: var(--ink, #f2f0ea); } .ds-mark { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; } .ds-mark b { font-family: 'Big Shoulders Display', Archivo, sans-serif; font-weight: 800; font-size: 1.6rem; letter-spacing: 0.04em; } .ds-mark i { font-style: normal; font-family: Archivo, sans-serif; font-weight: 600; font-size: 0.42rem; letter-spacing: 0.42em; margin-top: 3px; } .ds-drop, .ds-nav a { font-family: Archivo, sans-serif; font-weight: 600; font-size: 0.6875rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(242 240 234 / 0.8); text-decoration: none; transition: color 0.3s; } .ds-drop { display: flex; align-items: center; gap: 0.75rem; } .ds-rule { width: 1.5rem; height: 1px; background: rgb(242 240 234 / 0.4); } .ds-live { color: var(--trim, #ff5b1f); } .ds-nav { justify-self: end; display: flex; gap: 2.25rem; } .ds-nav a:hover, .ds-drop:hover { color: var(--ink, #f2f0ea); } .ds-nav a:focus-visible { outline: 2px solid var(--trim, #ff5b1f); outline-offset: 3px; } .ds-count { display: inline-block; min-width: 1.2rem; margin-left: 0.4rem; padding: 0 0.3rem; border: 1px solid rgb(242 240 234 / 0.6); text-align: center; }"
+    },
+    {
+      "name": "Ticker",
+      "kind": "custom",
+      "refersTo": "ticker",
+      "description": "Trim band pinned to the hero bottom; square separators.",
+      "html": "<div class=\"ds-ticker\"><span>Global Intentions</span><i></i><span>Drop 01</span><i></i><span>Six looks</span><i></i><span>Windbreaker sets</span></div>",
+      "css": ".ds-ticker { display: flex; align-items: center; gap: 1.5rem; padding: 0.75rem 1.5rem; overflow: hidden; white-space: nowrap; background: var(--trim, #ff5b1f); color: var(--on-trim, #140803); font-family: Archivo, sans-serif; font-weight: 600; font-size: 0.8125rem; letter-spacing: 0.12em; text-transform: uppercase; } .ds-ticker i { display: inline-block; width: 6px; height: 6px; background: currentColor; }"
+    },
+    {
+      "name": "Look Console",
+      "kind": "custom",
+      "refersTo": "look-console",
+      "description": "Counter with look ticks, product name, colourway, price and the Preview price label.",
+      "html": "<div class=\"ds-console\"><div class=\"ds-count-row\"><span class=\"ds-counter\">01 <em>/ 06</em></span><span class=\"ds-ticks\"><b class=\"on\"></b><b></b><b></b><b></b><b></b><b></b></span></div><h3 class=\"ds-name\">Flame Tracksuit</h3><p class=\"ds-meta\"><span>Charcoal / Ember</span><span class=\"ds-price\">$180</span><small>Preview price</small></p></div>",
+      "css": ".ds-console { color: var(--ink, #f2f0ea); } .ds-count-row { display: flex; align-items: center; gap: 1rem; } .ds-counter { font-family: Archivo, sans-serif; font-weight: 600; font-size: 0.8125rem; letter-spacing: 0.12em; font-variant-numeric: tabular-nums; } .ds-counter em { font-style: normal; color: rgb(242 240 234 / 0.55); } .ds-ticks { display: flex; gap: 0.25rem; } .ds-ticks b { display: block; width: 0.75rem; height: 3px; background: rgb(242 240 234 / 0.35); transition: width 0.5s, background-color 0.5s; } .ds-ticks b:hover { background: rgb(242 240 234 / 0.7); } .ds-ticks b.on { width: 1.75rem; background: var(--trim, #ff5b1f); } .ds-name { margin: 0.75rem 0 0; font-family: 'Big Shoulders Display', Archivo, sans-serif; font-weight: 800; font-size: clamp(2rem, 4.2vw, 3.6rem); line-height: 0.86; letter-spacing: -0.01em; text-transform: uppercase; } .ds-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; margin: 0.5rem 0 0; font-family: Archivo, sans-serif; font-weight: 600; font-size: 0.8125rem; letter-spacing: 0.12em; text-transform: uppercase; } .ds-meta span:first-child { color: rgb(242 240 234 / 0.8); } .ds-price { font-variant-numeric: tabular-nums; } .ds-meta small { font-size: 0.6875rem; letter-spacing: 0.16em; color: rgb(242 240 234 / 0.55); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Colourway Owns the Screen",
+    "overview": "A drop is a campaign, not a catalogue. Each look repaints the whole page: the field takes the garment's base colour, a wall-scale word names the colourway behind the garment, and the look's trim colour becomes the only accent. Everything else is graphite ground, bone ink, hairlines and square corners. The garment leads; interface exists to inspect or buy it.\n\nDensity is low and scale is extreme: one 900-weight word fills most of the viewport, while every other piece of text is a small, widely tracked Archivo label. Depth comes from the garment cut-outs and a soft floor shadow, never from cards or chrome. Motion reads as film cuts (see Components → Look switch).",
+    "keyCharacteristics": [
+      "Graphite ground, one look-driven field, one trim accent per look.",
+      "Wall type (Big Shoulders Display 900, uppercase) behind the product.",
+      "Archivo for everything else; labels uppercase and tracked wide.",
+      "Square corners, 1px hairlines, no cards, no decorative shadows.",
+      "Transparent garment cut-outs, campaign plates and detail crops from the owner's renders."
+    ],
+    "rules": [
+      { "name": "The One Accent Rule", "body": "Each look has exactly one accent, its trim. No second hue appears in UI chrome.", "section": "colors" },
+      { "name": "The Field Follows the Look Rule", "body": "Colourway colour is data in the drop config, applied through the three runtime properties. A component that names a hex for a look is a bug.", "section": "colors" },
+      { "name": "The Two Voices Rule", "body": "Big Shoulders is only ever uppercase and at headline size or larger; Archivo carries every label, button and line of body copy.", "section": "typography" },
+      { "name": "The Tabular Rule", "body": "Counters, prices, quantities and countdowns use tabular figures so rolling digits never jitter.", "section": "typography" },
+      { "name": "The Floor-Only Shadow Rule", "body": "The only shadow is the floor shadow under a garment. Buttons, panels and tiles stay flat.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do route every colourway colour through `--field` / `--trim` / `--on-trim` from the drop config.",
+      "Do keep one trim-filled primary action per view and one accent per look.",
+      "Do set titles in Big Shoulders uppercase and everything else in Archivo; labels 600, uppercase, tracked 0.12–0.16em.",
+      "Do keep corners square and lines 1px in ink opacity.",
+      "Do label placeholder prices \"Preview price\" wherever a price appears while prices are placeholders.",
+      "Do give every animation a reduced-motion path that keeps all content.",
+      "Do keep copy minimal and marked as placeholder until the owner supplies it."
+    ],
+    "donts": [
+      "Don't put kicker or eyebrow labels above headings.",
+      "Don't show stock counts, scarcity, sell-out, customer activity, reviews or product specs (fabric, weight, construction) without real data; countdowns only from a configured launch time.",
+      "Don't simulate checkout or signup success.",
+      "Don't use cards, drop shadows (other than the garment floor shadow), glassmorphism or rounded corners.",
+      "Don't use gradients as decoration; gradients exist only as floor shadow, garment lighting or image scrims for legibility.",
+      "Don't introduce a second accent hue or hard-code a look's hex in a component.",
+      "Don't build a rail-of-thumbnails or centred-product-on-grey storefront.",
+      "Don't set Big Shoulders in lowercase or at body size, or use Archivo for wall type."
+    ]
+  }
+}
