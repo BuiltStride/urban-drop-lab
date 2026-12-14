@@ -1,20 +1,25 @@
 # Drop 01 assets: provenance
 
-Every image here was made from the six Global Intentions product mockups the owner supplied (front and back renders on black). **Nothing comes from the reference template or any third party.** They are mockups, not photographs of produced garments. Replace them with production photography before launch (see `docs/DROP-SYSTEM.md › Replacing assets`).
+Every image here was made from the six Global Intentions product renders the owner supplied on 2026-12-14 (front and back, transparent background). They replace the first set, which was on black. **Nothing comes from the reference template or any third party.** They are renders, not photographs of produced garments. Replace them with production photography before launch (see `docs/DROP-SYSTEM.md › Replacing assets`).
 
-| Key | Source mockup | Colourway |
+| Key | Colourway | Source size |
 |---|---|---|
-| `charcoal-tracksuit` | 1.jpg | Charcoal / Ember |
-| `forest-tracksuit` | 2.jpg | Forest / Ember |
-| `charcoal-skirt` | 3.webp | Graphite / Ember (skirt set) |
-| `royal-shorts` | 4.jpg | Royal / Bone |
-| `red-shorts` | 5.jpg | Red / Bone |
-| `black-shorts` | 6.jpg | Black / Bone |
+| `charcoal-tracksuit` | Charcoal / Ember | 1536 × 1024 |
+| `forest-tracksuit` | Forest / Ember | 1536 × 1024 |
+| `royal-shorts` | Royal / Bone | 1774 × 887 |
+| `red-shorts` | Red / Bone | 1266 × 1227 |
+| `black-shorts` | Black / Bone | 1536 × 1024 |
+| `charcoal-skirt` | Graphite / Ember (skirt set) | 1396 × 1286 |
 
 **How each set was made**
 
-- `campaign/<key>-plate.webp`: the original mockup, re-encoded to WebP (quality 84).
-- `looks/<key>-{front,back}.webp`: each half of the mockup cut out with Apple Vision foreground segmentation (`VNGenerateForegroundInstanceMaskRequest`), trimmed to the garment and saved as transparent WebP.
-- `details/<key>-{chest,back,panel,hardware}.webp`: 900px-wide crops of the mockup (chest wordmark, back print, flame panel, hood and zip). They are enlarged from the mockup, so they look soft at large sizes; real macro shots should replace them first.
+- `looks/<key>-{front,back}.webp`: front and back separated using the render's own transparency and trimmed to the garment.
+- `campaign/<key>-plate.webp`: front and back composed on a dark studio background with a glow in the look's colour, a floor shadow and a reflection (1200 × 1700).
+- `details/<key>-{chest,back,panel,hardware}.webp`: 1000px-wide crops on the look's colour. They are enlarged from the render, so they look soft at large sizes; real macro shots should replace them first.
+
+**Changes made to the supplied renders**
+
+- **Short and skirt sets:** the renders show the jacket and bottoms apart. The bottoms were moved up so the waistband sits just under the jacket hem, with a soft shadow. The garments themselves are unchanged.
+- **Skirt set lettering:** the small "INTENTIONS" was garbled in the new render (chest, skirt and back). It was replaced with the correct lettering from the owner's earlier render of the same set.
 
 Pixel sizes are recorded in the `DIMS` table in `src/drops/drop-01.ts`. Update it whenever a file changes.
