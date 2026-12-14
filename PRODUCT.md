@@ -40,7 +40,7 @@ Not a catalogue template: one drop at a time, presented like a campaign. The dro
 
 ## Evidence on Hand
 
-- Six owner-supplied product mockups (front and back renders on black): charcoal/orange tracksuit, forest/orange tracksuit, charcoal/orange jacket + skirt, royal/white, red/white and black/white jacket + shorts. Processed into `public/drops/drop-01/` (cut-outs, detail crops, plates). They are renders, not photographs, and are lower resolution than final assets should be.
+- Six owner-supplied product mockups (front and back renders on transparent backgrounds, replaced 2026-12-14): charcoal/orange tracksuit, forest/orange tracksuit, charcoal/orange jacket + skirt, royal/white, red/white and black/white jacket + shorts. Processed into `public/drops/drop-01/` (cut-outs, detail crops, plates). They are renders, not photographs, and are lower resolution than final assets should be.
 - No real photography, video, inventory, reviews, press or customer data exist yet. Do not fabricate any of them.
 
 ## Product Principles
