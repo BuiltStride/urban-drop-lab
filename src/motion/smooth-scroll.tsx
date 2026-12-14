@@ -6,6 +6,7 @@ import {
   useEffect,
   useMemo,
   useRef,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import { gsap, registerGsap, ScrollTrigger } from "@/motion/gsap";
@@ -20,6 +21,29 @@ type ScrollApi = {
   unlock: () => void;
   scrollTo: (target: string | HTMLElement | number) => void;
 };
+
+/* Whether any overlay holds the scroll lock. Read outside the context so
+   looping motion can stop while a frosted sheet is blurring the whole page. */
+let overlayOpen = false;
+const overlayListeners = new Set<() => void>();
+function setOverlayOpen(next: boolean) {
+  if (overlayOpen === next) return;
+  overlayOpen = next;
+  overlayListeners.forEach((fn) => fn());
+}
+const subscribeOverlay = (fn: () => void) => {
+  overlayListeners.add(fn);
+  return () => {
+    overlayListeners.delete(fn);
+  };
+};
+export function useOverlayOpen() {
+  return useSyncExternalStore(
+    subscribeOverlay,
+    () => overlayOpen,
+    () => false,
+  );
+}
 
 const ScrollContext = createContext<ScrollApi | null>(null);
 
@@ -52,6 +76,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     locks.current += 1;
     if (locks.current === 1) {
       lenisRef.current?.stop();
+      setOverlayOpen(true);
       const gap = window.innerWidth - document.documentElement.clientWidth;
       document.documentElement.style.setProperty("--scrollbar-gap", `${gap}px`);
       document.body.style.overflow = "hidden";
@@ -63,6 +88,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     locks.current = Math.max(0, locks.current - 1);
     if (locks.current === 0) {
       lenisRef.current?.start();
+      setOverlayOpen(false);
       document.body.style.overflow = "";
       document.body.style.paddingRight = "";
     }

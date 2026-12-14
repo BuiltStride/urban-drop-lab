@@ -411,6 +411,7 @@ export function Hero() {
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_55%_at_50%_45%,rgb(255_255_255/0.07),transparent_70%)]"
       />
+      <div aria-hidden className="hero-light pointer-events-none absolute inset-0" />
 
       {/* Wall of type. Desktop: across the middle. Mobile: up the left edge. */}
       <div data-intro="wall" className="pointer-events-none absolute inset-0 select-none">
@@ -464,7 +465,7 @@ export function Hero() {
             <div className="flex items-center gap-4">
               <span className="label-sm tabular text-ink">
                 <RollText value={pad2(view.index + 1)} direction={view.dir} />
-                <span className="text-ink/55"> / {pad2(count)}</span>
+                <span className="text-ink/70"> / {pad2(count)}</span>
               </span>
               <div className="flex items-center gap-1" role="group" aria-label="Choose a look">
                 {looks.map((l, i) => (
@@ -478,7 +479,7 @@ export function Hero() {
                   >
                     <span
                       className={cn(
-                        "block h-[3px] transition-all duration-500",
+                        "block h-1 rounded-full transition-all duration-500",
                         i === view.index ? "w-7 bg-trim" : "w-3 bg-ink/35 group-hover:bg-ink/70",
                       )}
                     />
@@ -497,7 +498,7 @@ export function Hero() {
                 <RollText value={formatMoney(look.product.price)} direction={view.dir} />
               </span>
               {drop.placeholders.prices ? (
-                <span className="label-xs text-ink/55">Preview price</span>
+                <span className="label-xs text-ink/75">Preview price</span>
               ) : null}
             </p>
           </div>
@@ -531,13 +532,13 @@ export function Hero() {
           {/* Prev / next */}
           <div
             data-intro="info"
-            className="col-start-2 row-start-1 flex items-center justify-self-end gap-2 md:col-start-3"
+            className="glass col-start-2 row-start-1 flex items-center justify-self-end rounded-full p-1 md:col-start-3"
           >
             <button
               type="button"
               onClick={() => go(-1)}
               aria-label="Previous look"
-              className="flex size-12 cursor-pointer items-center justify-center border border-ink/35 text-ink transition-colors hover:border-ink hover:bg-ink hover:text-ground md:size-14"
+              className="glass-press flex size-11 items-center justify-center rounded-full text-ink md:size-13"
             >
               <ArrowLeft aria-hidden className="size-5" strokeWidth={1.75} />
             </button>
@@ -545,7 +546,7 @@ export function Hero() {
               type="button"
               onClick={() => go(1)}
               aria-label="Next look"
-              className="flex size-12 cursor-pointer items-center justify-center border border-ink/35 text-ink transition-colors hover:border-ink hover:bg-ink hover:text-ground md:size-14"
+              className="glass-press flex size-11 items-center justify-center rounded-full text-ink md:size-13"
             >
               <ArrowRight aria-hidden className="size-5" strokeWidth={1.75} />
             </button>
@@ -556,13 +557,13 @@ export function Hero() {
       {/* Campaign ticker. */}
       <div
         data-intro="ticker"
-        className="absolute inset-x-0 bottom-0 z-10 pb-[var(--safe-bottom)] bg-trim text-on-trim"
+        className="glass absolute inset-x-0 bottom-0 z-10 pb-[var(--safe-bottom)] text-ink/85 [box-shadow:inset_0_1px_0_rgb(255_255_255/0.28)]"
       >
         <Marquee speed={46} paused={!introDone} className="py-3">
           {drop.ticker.concat(drop.ticker).map((t, i) => (
             <span key={i} className="label-sm flex items-center gap-6 pr-6 whitespace-nowrap">
               {t}
-              <span aria-hidden className="inline-block size-[6px] bg-current" />
+              <span aria-hidden className="inline-block size-1.5 rounded-full bg-trim" />
             </span>
           ))}
         </Marquee>

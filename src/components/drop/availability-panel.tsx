@@ -36,10 +36,10 @@ export function AvailabilityPanel() {
 
   const from = useMemo(() => {
     const r = panel?.origin;
-    if (!r || typeof window === "undefined") return "inset(50% 50% 50% 50%)";
+    if (!r || typeof window === "undefined") return "inset(50% 50% 50% 50% round 28px)";
     const w = window.innerWidth;
     const h = window.innerHeight;
-    return `inset(${r.top}px ${w - r.right}px ${h - r.bottom}px ${r.left}px)`;
+    return `inset(${r.top}px ${w - r.right}px ${h - r.bottom}px ${r.left}px round 28px)`;
   }, [panel]);
 
   return (
@@ -54,10 +54,12 @@ export function AvailabilityPanel() {
               onCloseAutoFocus={panelFocus.restore}
             >
               <motion.div
-                className="fixed inset-0 z-[70] bg-field text-ink"
+                className="glass-sheet fixed inset-0 z-[70] text-ink"
                 initial={reduced ? { opacity: 0 } : { clipPath: from }}
-                animate={reduced ? { opacity: 1 } : { clipPath: "inset(0px 0px 0px 0px)" }}
-                exit={reduced ? { opacity: 0 } : { clipPath: "inset(0% 0% 100% 0%)" }}
+                animate={
+                  reduced ? { opacity: 1 } : { clipPath: "inset(0px 0px 0px 0px round 0px)" }
+                }
+                exit={reduced ? { opacity: 0 } : { clipPath: "inset(0% 0% 100% 0% round 0px)" }}
                 transition={{ duration: reduced ? 0.2 : 0.85, ease: BEZIER.travel }}
               >
                 <ProductDetail
@@ -212,10 +214,17 @@ export function ProductDetail({
       <MediaViewer media={media} active={active} setActive={setActive} colorway={colorway} />
 
       {/* ------------------------------ buying ----------------------------- */}
-      <div className="relative flex min-h-0 flex-col border-ink/15 md:border-l">
-        <div className="flex items-center justify-end px-5 pt-[calc(1rem+var(--safe-top))] pb-2 md:px-10 md:pt-8">
+      <div className="relative flex min-h-0 flex-col md:m-4 md:ml-0 md:overflow-hidden md:rounded-4xl md:glass-inset">
+        {/* Phones: Close floats in the top corner, over the 52svh of media above this column. */}
+        <div
+          className={cn(
+            "flex items-center justify-end md:px-10 md:pt-8 md:pb-2",
+            isPanel &&
+              "max-md:absolute max-md:top-[calc(-52svh+0.75rem+var(--safe-top))] max-md:right-3 max-md:z-10",
+          )}
+        >
           {isPanel ? (
-            <Dialog.Close className="-m-2 flex cursor-pointer items-center gap-2 p-2 label-xs text-ink/85 transition-colors hover:text-ink">
+            <Dialog.Close className="glass glass-press label-xs flex h-11 items-center gap-2 rounded-full pr-4 pl-5 text-ink">
               Close <X aria-hidden className="size-4" strokeWidth={1.75} />
             </Dialog.Close>
           ) : null}
@@ -276,11 +285,11 @@ export function ProductDetail({
                     className="peer sr-only"
                   />
                   <span
-                    className="flex size-12 items-center justify-center border border-ink/30 transition-colors peer-checked:border-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-trim"
+                    className="flex size-12 items-center justify-center rounded-full ring-1 ring-ink/25 transition-shadow ring-inset peer-checked:ring-2 peer-checked:ring-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-trim"
                     title={c.name}
                   >
                     <span
-                      className="relative size-8 overflow-hidden"
+                      className="relative size-9 overflow-hidden rounded-full"
                       style={{ background: c.swatch }}
                     >
                       <span
@@ -333,12 +342,9 @@ export function ProductDetail({
                       setQty(1);
                     }}
                     className={cn(
-                      "label-sm h-12 cursor-pointer border transition-colors",
-                      selected
-                        ? "border-ink bg-ink text-ground"
-                        : "border-ink/30 text-ink hover:border-ink",
-                      out &&
-                        "cursor-not-allowed border-ink/15 text-ink/40 line-through hover:border-ink/15",
+                      "label-sm glass-press h-12 rounded-full",
+                      selected ? "bg-ink text-ground hover:bg-ink" : "glass-inset text-ink",
+                      out && "line-through",
                     )}
                   >
                     {s}
@@ -371,13 +377,13 @@ export function ProductDetail({
           {/* Quantity */}
           <div className="mt-8 flex items-center justify-between">
             <span className="label-xs text-ink/75">Quantity</span>
-            <div className="flex items-center border border-ink/30">
+            <div className="glass-inset flex items-center rounded-full p-0.5">
               <button
                 type="button"
                 onClick={() => setQty((q) => Math.max(1, q - 1))}
                 disabled={qty <= 1}
                 aria-label="Decrease quantity"
-                className="flex size-11 cursor-pointer items-center justify-center transition-colors hover:bg-ink hover:text-ground disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-ink"
+                className="glass-press flex size-11 items-center justify-center rounded-full"
               >
                 <Minus aria-hidden className="size-4" />
               </button>
@@ -393,7 +399,7 @@ export function ProductDetail({
                 onClick={() => setQty((q) => Math.min(maxQty, q + 1))}
                 disabled={qty >= maxQty}
                 aria-label="Increase quantity"
-                className="flex size-11 cursor-pointer items-center justify-center transition-colors hover:bg-ink hover:text-ground disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-ink"
+                className="glass-press flex size-11 items-center justify-center rounded-full"
               >
                 <Plus aria-hidden className="size-4" />
               </button>
@@ -455,7 +461,7 @@ export function ProductDetail({
         {/* Mobile pinned bar. */}
         <div
           className={cn(
-            "inset-x-0 bottom-0 z-20 border-t border-ink/15 bg-field/95 px-5 pt-3 pb-[calc(0.75rem+var(--safe-bottom))] backdrop-blur-md md:hidden",
+            "glass-bar inset-x-2.5 bottom-[calc(0.625rem+var(--safe-bottom))] z-20 rounded-4xl p-2 md:hidden",
             isPanel ? "absolute" : "fixed",
           )}
         >
@@ -526,9 +532,7 @@ function BuyActions({
       <div className={cn("flex gap-2", compact && "items-stretch")}>
         <button type="button" onClick={onAdd} className="btn-trim min-h-14 flex-1 cursor-pointer">
           Add to bag
-          {compact && summary ? (
-            <span className="font-medium tracking-normal normal-case opacity-80">{summary}</span>
-          ) : null}
+          {compact && summary ? <span className="font-medium opacity-85">{summary}</span> : null}
         </button>
         {commerce.capabilities.buyNow ? (
           <button type="button" onClick={onBuyNow} className="btn-line min-h-14 cursor-pointer">
@@ -547,7 +551,10 @@ function BuyActions({
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="flex items-center justify-between gap-3 text-sm"
+            className={cn(
+              "flex items-center justify-between gap-3 text-sm",
+              compact && "px-3 pb-1.5",
+            )}
             role="status"
           >
             <span className="text-ink/85">Added: {added}</span>
@@ -591,7 +598,7 @@ function SizeGuideTable({ product }: { product: Product }) {
   const g = product.sizeGuide;
   if (!g) {
     return (
-      <p className="mt-4 border border-ink/20 p-4 text-sm leading-relaxed text-ink/80">
+      <p className="glass-inset mt-4 rounded-2xl p-4 text-sm leading-relaxed text-ink/85">
         Measurements will be published with final production samples. Until then, the cut is a
         relaxed fit.
       </p>
@@ -729,8 +736,8 @@ function MediaViewer({
               aria-label={m.caption}
               onClick={() => setActive(i)}
               className={cn(
-                "relative aspect-[3/4] w-full shrink-0 cursor-pointer overflow-hidden border transition-colors",
-                i === active ? "border-ink" : "border-ink/20 hover:border-ink/60",
+                "relative aspect-[3/4] w-full shrink-0 cursor-pointer overflow-hidden rounded-2xl bg-ink/6 ring-ink transition-[opacity,box-shadow] ring-inset",
+                i === active ? "ring-2" : "opacity-70 ring-0 hover:opacity-100",
               )}
             >
               <img

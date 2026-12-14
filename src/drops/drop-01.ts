@@ -3,8 +3,8 @@ import type { Colorway, DetailShot, DropConfig, Img } from "./types";
 /**
  * GLOBAL INTENTIONS — DROP 01
  *
- * PLACEHOLDER CONTENT. Product names, prices, size runs and campaign copy below
- * are temporary and flagged in `placeholders`. Imagery is cut from the owner's
+ * PLACEHOLDER CONTENT. Product names, size runs and campaign copy below
+ * are temporary and flagged in `placeholders`. Prices are confirmed. Imagery is cut from the owner's
  * product renders (see public/drops/drop-01/README.md). Replace before launch.
  */
 
@@ -109,7 +109,7 @@ export const drop01: DropConfig = {
     accent: EMBER,
     onAccent: "#140803",
   },
-  placeholders: { prices: true, names: true, sizes: true, copy: true },
+  placeholders: { prices: false, names: true, sizes: true, copy: true },
   ticker: ["Global Intentions", "Drop 01", "Six looks", "Windbreaker sets", "Flame panels"],
   looks: [
     { product: "flame-tracksuit", colorway: "charcoal-ember" },
@@ -125,7 +125,7 @@ export const drop01: DropConfig = {
       slug: "flame-tracksuit",
       name: "Flame Tracksuit",
       category: "Jacket + pant",
-      price: { amount: 180, currency: "USD" },
+      price: { amount: 125, currency: "USD" },
       description:
         "Hooded windbreaker and matching track pant. Flame-cut side panels run the length of the leg, with contrast zips and drawcords.",
       sizes: ["XS", "S", "M", "L", "XL"],
@@ -159,7 +159,7 @@ export const drop01: DropConfig = {
       slug: "flame-short-set",
       name: "Flame Short Set",
       category: "Jacket + short",
-      price: { amount: 140, currency: "USD" },
+      price: { amount: 125, currency: "USD" },
       description:
         "Hooded windbreaker with a matching drawcord short. Flame-cut side panels, contrast zips and a zip back pocket.",
       sizes: ["XS", "S", "M", "L", "XL"],
@@ -203,7 +203,7 @@ export const drop01: DropConfig = {
       slug: "flame-skirt-set",
       name: "Flame Skirt Set",
       category: "Jacket + skirt",
-      price: { amount: 150, currency: "USD" },
+      price: { amount: 125, currency: "USD" },
       description:
         "Hooded windbreaker over an A-line drawcord skirt. Flame-cut panels sweep both hips and the sleeves.",
       sizes: ["XS", "S", "M", "L"],

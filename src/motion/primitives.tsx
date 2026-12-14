@@ -12,6 +12,7 @@ import {
 import { gsap, ScrollTrigger, SplitText, useGSAP } from "@/motion/gsap";
 import { DUR, EASE } from "@/motion/tokens";
 import { prefersReducedMotion, useIsoLayoutEffect } from "@/motion/hooks";
+import { useOverlayOpen } from "@/motion/smooth-scroll";
 import { cn } from "@/lib/utils";
 
 /* -------------------------------------------------------------------------- */
@@ -129,7 +130,7 @@ export function RevealLines({
         linesClass: "reveal-line",
       });
       gsap.from(split.lines, {
-        yPercent: 108,
+        yPercent: 130,
         duration: DUR.focal,
         ease: EASE.enter,
         stagger,
@@ -276,11 +277,13 @@ export function Marquee({
     { scope: ref, dependencies: [speed] },
   );
 
+  // A sheet over the page blurs whatever moves beneath it on every frame, so hold still.
+  const covered = useOverlayOpen();
   useEffect(() => {
     if (!tween.current) return;
-    if (paused) tween.current.pause();
+    if (paused || covered) tween.current.pause();
     else tween.current.resume();
-  }, [paused]);
+  }, [paused, covered]);
 
   return (
     <div ref={ref} className={cn("overflow-hidden", className)}>

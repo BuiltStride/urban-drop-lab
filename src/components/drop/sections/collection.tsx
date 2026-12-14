@@ -97,7 +97,10 @@ function LookTile({ look, index, large }: { look: Look; index: number; large: bo
   return (
     <article data-tile className="group">
       <div
-        className={cn("relative overflow-hidden", large ? "aspect-[4/5]" : "aspect-[3/4]")}
+        className={cn(
+          "relative overflow-hidden rounded-3xl",
+          large ? "aspect-[4/5]" : "aspect-[3/4]",
+        )}
         style={{ background: colorway.field }}
         onPointerEnter={(e) => e.pointerType === "mouse" && setBack(true)}
         onPointerLeave={(e) => e.pointerType === "mouse" && setBack(false)}
@@ -143,18 +146,18 @@ function LookTile({ look, index, large }: { look: Look; index: number; large: bo
               ? `Show front of ${product.name}, ${colorway.name}`
               : `Show back of ${product.name}, ${colorway.name}`
           }
-          className="absolute top-4 right-4 flex size-11 cursor-pointer items-center justify-center bg-ground/40 text-ink backdrop-blur-sm transition-colors hover:bg-ink hover:text-ground"
+          className="glass glass-press absolute top-4 right-4 flex size-11 items-center justify-center rounded-full text-ink"
         >
           <RotateCcw
             aria-hidden
             className={cn("size-4 transition-transform duration-500", back && "-scale-x-100")}
           />
         </button>
-        <span className="label-xs absolute top-5 left-5 text-ink/85">
+        <span className="label-xs absolute top-7 left-6 text-ink/85">
           {pad2(index + 1)} · {back ? "Back" : "Front"}
         </span>
         {soldOut ? (
-          <span className="label-xs absolute bottom-5 left-5 bg-ink px-2 py-1 text-ground">
+          <span className="label-xs absolute bottom-5 left-5 rounded-full bg-ink px-3 py-1.5 text-ground">
             Sold out
           </span>
         ) : null}
@@ -180,7 +183,7 @@ function LookTile({ look, index, large }: { look: Look; index: number; large: bo
           onClick={(e) =>
             openPanel({ product, colorway, origin: e.currentTarget.getBoundingClientRect() })
           }
-          className="label-xs row-span-1 flex cursor-pointer items-center gap-1 justify-self-end text-ink underline-offset-4 hover:text-trim hover:underline"
+          className="label-xs glass-inset glass-press row-span-1 mt-1 flex h-11 items-center gap-1.5 justify-self-end rounded-full pr-4 pl-5 text-ink"
         >
           {soldOut ? "View" : "Availability"}
           <ArrowUpRight aria-hidden className="size-3.5" />

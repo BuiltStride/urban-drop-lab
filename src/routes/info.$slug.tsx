@@ -31,7 +31,7 @@ function InfoPage() {
             ))}
           </div>
         ) : (
-          <p className="max-w-[60ch] border border-ink/20 p-5 text-base leading-relaxed text-ink/80">
+          <p className="glass-inset max-w-[60ch] rounded-2xl p-5 text-base leading-relaxed text-ink/80">
             The full text has not been published yet. It will be here before launch.
           </p>
         )}

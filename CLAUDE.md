@@ -35,5 +35,5 @@ First Playwright run: `bunx playwright install chromium`.
 - **Motion.** Use `useGSAP` with a scope for cleanup, animate only transforms, opacity and clip-path, and give every animation a reduced-motion path. Overlays use Radix Dialog plus Motion with `forceMount` inside `AnimatePresence`. Overlays opened from code must call `panelFocus` / `bagFocus` (`src/lib/focus-return.ts`) so focus returns on close.
 - **Hero DOM.** `WallWord` owns its DOM imperatively after the first render; don't add React children inside it.
 - **Images.** Always pass `width` and `height` from the drop config; lazy-load below the fold.
-- **Design.** Square corners, the type pairing (Big Shoulders Display for display and wall type, Archivo for text), one accent per look. No kicker/eyebrow labels over headings, no gradients as decoration, no glass. See `PRODUCT.md`.
+- **Design.** Frosted glass interface (owner's direction, 2026-12-14): pills for anything pressable, floating rounded sheets, sentence-case Archivo; Big Shoulders Display for display and wall type; one accent per look. Use the `glass`, `glass-bar`, `glass-sheet` and `glass-inset` utilities, and never nest one blur inside another. No kicker/eyebrow labels over headings, no gradients as decoration. See `DESIGN.md`.
 - Before finishing: `bun run typecheck && bun run build && bun run test:e2e`.

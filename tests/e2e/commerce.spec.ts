@@ -11,7 +11,8 @@ test.describe("availability panel and bag", () => {
     const panel = page.getByRole("dialog");
     await expect(panel).toBeVisible();
     await expect(panel.getByRole("heading", { name: /flame tracksuit/i })).toBeVisible();
-    await expect(panel.getByText(/preview price/i)).toBeVisible();
+    await expect(panel.getByText("$125", { exact: true }).first()).toBeVisible();
+    await expect(panel.getByText(/preview price/i)).toHaveCount(0);
     // No invented inventory: stock is only ever confirmed at checkout.
     await expect(panel.getByText(/sizes are shown for preview/i)).toBeVisible();
     await expect(
@@ -64,9 +65,9 @@ test.describe("availability panel and bag", () => {
     await page.getByRole("button", { name: /^bag/i }).click();
     const bag = page.getByRole("dialog");
     await expect(bag.getByText(/charcoal \/ ember · size m/i)).toBeVisible();
-    await expect(bag.getByText("$360").first()).toBeVisible();
+    await expect(bag.getByText("$250").first()).toBeVisible();
     await bag.getByRole("button", { name: /decrease quantity of/i }).click();
-    await expect(bag.getByText("$180").first()).toBeVisible();
+    await expect(bag.getByText("$125").first()).toBeVisible();
     await shot(page, info, "bag");
 
     // Checkout is honest: no fake success, the bag stays.

@@ -11,7 +11,7 @@ export function BagButton({ className }: { className?: string }) {
       onClick={openBag}
       aria-label={shown === 0 ? "Bag, empty" : `Bag, ${shown} ${shown === 1 ? "item" : "items"}`}
       className={cn(
-        "label-xs -m-3 flex cursor-pointer items-center gap-2 p-3 text-ink/80 transition-colors hover:text-ink",
+        "label-xs glass-press flex h-11 items-center gap-2 rounded-full pr-2.5 pl-5 text-ink",
         className,
       )}
     >
@@ -19,8 +19,8 @@ export function BagButton({ className }: { className?: string }) {
       <span
         aria-hidden
         className={cn(
-          "tabular inline-flex h-5 min-w-5 items-center justify-center px-1 transition-colors duration-300",
-          shown > 0 ? "bg-trim text-on-trim" : "border border-ink/35 text-ink/80",
+          "tabular inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 transition-colors duration-300",
+          shown > 0 ? "bg-trim text-on-trim" : "bg-ink/15 text-ink",
         )}
       >
         <RollText value={String(shown)} />

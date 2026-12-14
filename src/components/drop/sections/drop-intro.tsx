@@ -60,7 +60,7 @@ export function DropIntro() {
             from="bottom"
             scrub
             sizes="(min-width: 768px) 33vw, 90vw"
-            className="aspect-[3/4] bg-black md:col-span-4 md:col-start-1"
+            className="aspect-[3/4] rounded-3xl bg-black md:col-span-4 md:col-start-1"
             imgClassName="object-cover object-[50%_30%]"
           />
         ) : null}
@@ -81,7 +81,7 @@ export function DropIntro() {
             from="top"
             scrub
             sizes="(min-width: 768px) 25vw, 90vw"
-            className="aspect-[3/4] bg-black md:col-span-3 md:col-start-10 md:mt-56"
+            className="aspect-[3/4] rounded-3xl bg-black md:col-span-3 md:col-start-10 md:mt-56"
             imgClassName="object-cover object-[50%_30%]"
           />
         ) : null}

@@ -42,7 +42,7 @@ export function NextDrop() {
   };
 
   const field =
-    "w-full border-0 border-b-2 border-on-trim/40 bg-transparent py-3 text-xl font-semibold text-on-trim placeholder:text-on-trim/60 focus:border-on-trim focus:outline-none";
+    "w-full rounded-2xl bg-white/22 px-5 py-4 text-lg font-semibold text-on-trim shadow-[inset_0_1px_0_rgb(255_255_255/0.5),inset_0_0_0_1px_color-mix(in_oklab,var(--on-trim)_22%,transparent)] placeholder:text-on-trim/75 focus:shadow-[inset_0_0_0_2px_var(--on-trim)] focus:outline-none";
 
   return (
     <section
@@ -70,7 +70,7 @@ export function NextDrop() {
             className="flex flex-col gap-6 md:col-span-6 md:col-start-7"
             noValidate={false}
           >
-            <label className="flex flex-col gap-1">
+            <label className="flex flex-col gap-2">
               <span className="label-xs">Email</span>
               <input
                 name="email"
@@ -82,7 +82,7 @@ export function NextDrop() {
               />
             </label>
             {drop.signup.sms ? (
-              <label className="flex flex-col gap-1">
+              <label className="flex flex-col gap-2">
                 <span className="label-xs">Phone, for text alerts (optional)</span>
                 <input
                   name="phone"
@@ -111,7 +111,7 @@ export function NextDrop() {
               type="submit"
               disabled={status.kind === "busy"}
               className={cn(
-                "mt-2 inline-flex min-h-14 cursor-pointer items-center justify-between gap-4 bg-on-trim px-6 text-sm font-bold tracking-[0.14em] text-trim uppercase transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-70",
+                "mt-2 inline-flex min-h-14 cursor-pointer items-center justify-between gap-4 rounded-full bg-on-trim pr-5 pl-7 text-base font-semibold text-trim shadow-[inset_0_1px_0_rgb(255_255_255/0.3),0_14px_34px_-14px_rgb(0_0_0/0.6)] transition-[opacity,scale] duration-300 hover:opacity-90 active:scale-[0.98] disabled:cursor-wait disabled:opacity-70 motion-reduce:active:scale-100",
               )}
             >
               {status.kind === "busy" ? "Sending…" : "Get early access"}

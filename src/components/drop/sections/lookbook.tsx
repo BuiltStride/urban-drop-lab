@@ -66,7 +66,7 @@ export function Lookbook() {
       ref={root}
       id="lookbook"
       aria-labelledby="lookbook-title"
-      className="relative overflow-hidden bg-field py-20 text-ink md:flex md:h-[100svh] md:flex-col md:justify-center md:py-0"
+      className="relative overflow-hidden bg-field py-20 text-ink md:flex md:h-[100svh] md:flex-col md:justify-center md:pt-20 md:pb-0"
     >
       <div className="flex items-end justify-between gap-6 px-5 md:px-10">
         <h2 id="lookbook-title" className="font-wall text-[clamp(3.5rem,9vw,8rem)]">
@@ -89,7 +89,7 @@ export function Lookbook() {
           return (
             <li key={i} className="w-[82vw] shrink-0 snap-center md:w-auto">
               <figure className="flex flex-col">
-                <div className="relative aspect-[2/3] overflow-hidden bg-[#0a0a0a] md:aspect-auto md:h-[64svh] md:w-[calc(64svh*0.68)]">
+                <div className="relative aspect-[2/3] overflow-hidden rounded-3xl bg-[#0a0a0a] md:aspect-auto md:h-[60svh] md:w-[calc(60svh*0.68)]">
                   <img
                     data-frame-img
                     src={plate.src}
@@ -113,7 +113,7 @@ export function Lookbook() {
                         origin: e.currentTarget.getBoundingClientRect(),
                       })
                     }
-                    className="label-xs flex shrink-0 cursor-pointer items-center gap-2 border border-ink/35 px-4 py-3 transition-colors hover:border-ink hover:bg-ink hover:text-ground"
+                    className="label-xs glass-inset glass-press flex h-11 shrink-0 items-center gap-2 rounded-full pr-4 pl-5 text-ink"
                   >
                     Shop this look <ArrowRight aria-hidden className="size-3.5" />
                   </button>

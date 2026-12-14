@@ -38,13 +38,16 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
     <header
       data-intro={overlay ? "chrome" : undefined}
       className={cn(
-        "fixed inset-x-0 top-0 z-50 pt-[var(--safe-top)] transition-[background-color,border-color] duration-500",
-        solid
-          ? "border-b border-border bg-ground/92 backdrop-blur-md"
-          : "border-b border-transparent",
+        "pointer-events-none fixed inset-x-0 top-0 z-50 px-2 pt-[calc(0.5rem+var(--safe-top))] md:px-5 md:pt-3",
       )}
     >
-      <div className="grid h-16 grid-cols-[1fr_auto_1fr] items-center px-5 md:h-20 md:px-10">
+      {/* A floating bar: clear over the hero, frosted once content slides under it. */}
+      <div
+        className={cn(
+          "pointer-events-auto grid h-14 grid-cols-[1fr_auto_1fr] items-center rounded-full pr-1.5 pl-5 transition-[background-color,box-shadow] duration-500 md:h-16 md:pr-2.5 md:pl-5",
+          solid && "glass-bar",
+        )}
+      >
         <Link to="/" aria-label={`${drop.brand.name} home`} className="justify-self-start text-ink">
           <Wordmark />
         </Link>
@@ -54,25 +57,38 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
         <Link
           to="/"
           hash="collection"
-          className="label-xs hidden items-center gap-3 text-ink/80 transition-colors hover:text-ink sm:flex"
+          className={cn(
+            "label-xs glass-press hidden h-11 items-center gap-2 rounded-full px-5 text-ink sm:flex",
+            solid ? "" : "glass",
+          )}
         >
           <span>{drop.name}</span>
-          <span aria-hidden className="h-px w-6 bg-ink/40" />
-          <span className={cn(state === "live" ? "text-trim" : "text-ink/80")}>
-            {STATE_LABEL[state]}
-          </span>
+          {state === "live" ? (
+            <span aria-hidden className="size-1.5 rounded-full bg-trim" />
+          ) : (
+            <span aria-hidden className="text-ink/50">
+              ·
+            </span>
+          )}
+          <span>{STATE_LABEL[state]}</span>
         </Link>
 
-        <nav aria-label="Primary" className="flex items-center justify-self-end gap-6 md:gap-9">
+        <nav
+          aria-label="Primary"
+          className="col-start-3 flex items-center justify-self-end gap-1.5 md:gap-2"
+        >
           <button
             type="button"
             onClick={() => setMenu(true)}
-            className="label-xs -m-3 cursor-pointer p-3 text-ink/80 transition-colors hover:text-ink"
+            className={cn(
+              "label-xs glass-press h-11 rounded-full px-5 text-ink",
+              solid ? "glass-inset" : "glass",
+            )}
             aria-haspopup="dialog"
           >
             Menu
           </button>
-          <BagButton />
+          <BagButton className={solid ? "glass-inset" : "glass"} />
         </nav>
       </div>
 
@@ -97,7 +113,7 @@ function MenuOverlay({
           <Dialog.Portal forceMount>
             <Dialog.Content asChild forceMount aria-describedby={undefined}>
               <motion.div
-                className="fixed inset-0 z-[80] flex flex-col bg-field text-ink"
+                className="glass-sheet fixed inset-0 z-[80] flex flex-col text-ink"
                 initial={{ clipPath: "inset(0% 0% 100% 0%)" }}
                 animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
                 exit={{ clipPath: "inset(0% 0% 100% 0%)" }}
@@ -105,9 +121,9 @@ function MenuOverlay({
                 data-lenis-prevent
               >
                 <Dialog.Title className="sr-only">Menu</Dialog.Title>
-                <div className="grid h-16 grid-cols-[1fr_auto] items-center px-5 pt-[var(--safe-top)] md:h-20 md:px-10">
-                  <Wordmark />
-                  <Dialog.Close className="label-xs -m-3 cursor-pointer p-3 text-ink/80 transition-colors hover:text-ink">
+                <div className="mt-[calc(0.5rem+var(--safe-top))] grid h-14 grid-cols-[1fr_auto] items-center pr-3.5 pl-7 md:mt-3 md:h-16 md:pr-7.5 md:pl-10">
+                  <Wordmark className="justify-self-start" />
+                  <Dialog.Close className="label-xs glass-inset glass-press h-11 rounded-full px-5 text-ink">
                     Close
                   </Dialog.Close>
                 </div>

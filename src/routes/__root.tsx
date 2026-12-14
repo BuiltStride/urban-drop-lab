@@ -166,7 +166,7 @@ function RootComponent() {
             background: "var(--ink)",
             color: "var(--ground)",
             border: "0",
-            borderRadius: "0",
+            borderRadius: "99px",
             fontFamily: "var(--font-sans)",
             fontWeight: 600,
             fontSize: "13px",

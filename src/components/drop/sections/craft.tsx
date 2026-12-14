@@ -96,7 +96,7 @@ export function Craft() {
               <figure>
                 <div
                   data-shot
-                  className="relative aspect-[4/5] overflow-hidden bg-[#0a0a0a] md:aspect-[5/6]"
+                  className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-[#0a0a0a] md:aspect-[5/6]"
                 >
                   <img
                     src={item.shot.src}

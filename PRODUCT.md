@@ -27,7 +27,7 @@ Not a catalogue template: one drop at a time, presented like a campaign. The dro
 ## Capabilities and Constraints
 
 - Drop 01 runs in **Live (preview)** state: browsable, bag works, checkout clearly not connected. (Confirmed by the owner, 2026-12-11.)
-- **Prices are placeholders** until the owner supplies real ones. They live in one config file and are labelled as placeholders. (Confirmed.)
+- **Every product is $125** (USD, confirmed by the owner, 2026-12-14). Prices live in one config file; for a future drop with unconfirmed prices, set `placeholders.prices` to true and every price is labelled "Preview price".
 - Inventory is unknown. Never show stock counts, scarcity, sell-out or customer-activity messages that are not backed by real data.
 - Countdowns only ever use a configured real launch time.
 - Product specifications (fabric, weights, construction) are not known and must not be invented.
@@ -41,7 +41,7 @@ Not a catalogue template: one drop at a time, presented like a campaign. The dro
 ## Evidence on Hand
 
 - Six owner-supplied product mockups (front and back renders on black): charcoal/orange tracksuit, forest/orange tracksuit, charcoal/orange jacket + skirt, royal/white, red/white and black/white jacket + shorts. Processed into `public/drops/drop-01/` (cut-outs, detail crops, plates). They are renders, not photographs, and are lower resolution than final assets should be.
-- No real photography, video, prices, inventory, reviews, press or customer data exist yet. Do not fabricate any of them.
+- No real photography, video, inventory, reviews, press or customer data exist yet. Do not fabricate any of them.
 
 ## Product Principles
 

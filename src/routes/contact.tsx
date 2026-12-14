@@ -45,8 +45,7 @@ function ContactPage() {
     }
   };
 
-  const field =
-    "w-full border-0 border-b border-ink/30 bg-transparent py-3 text-lg text-ink placeholder:text-ink/45 focus:border-ink focus:outline-none";
+  const field = "glass-field";
 
   return (
     <PageShell title="Contact" lede="Sizing, an order, or anything about the drop.">
@@ -67,10 +66,8 @@ function ContactPage() {
                     aria-pressed={topic === t}
                     onClick={() => setTopic(t)}
                     className={cn(
-                      "label-xs cursor-pointer border px-4 py-3 transition-colors",
-                      topic === t
-                        ? "border-ink bg-ink text-ground"
-                        : "border-ink/30 text-ink hover:border-ink",
+                      "label-xs glass-press h-11 rounded-full px-5",
+                      topic === t ? "bg-ink text-ground hover:bg-ink" : "glass-inset text-ink",
                     )}
                   >
                     {t}
@@ -79,16 +76,16 @@ function ContactPage() {
               </div>
             </fieldset>
             <div className="grid gap-8 sm:grid-cols-2">
-              <label className="flex flex-col gap-1">
+              <label className="flex flex-col gap-2">
                 <span className="label-xs text-ink/70">Name</span>
                 <input required name="name" autoComplete="name" className={field} />
               </label>
-              <label className="flex flex-col gap-1">
+              <label className="flex flex-col gap-2">
                 <span className="label-xs text-ink/70">Email</span>
                 <input required type="email" name="email" autoComplete="email" className={field} />
               </label>
             </div>
-            <label className="flex flex-col gap-1">
+            <label className="flex flex-col gap-2">
               <span className="label-xs text-ink/70">Message</span>
               <textarea required name="message" rows={5} className={cn(field, "resize-y")} />
             </label>

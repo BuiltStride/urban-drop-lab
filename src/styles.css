@@ -75,13 +75,14 @@
 }
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 1px);
-  --radius-md: var(--radius);
+  /* control 14px, tile 24px, sheet 32px; anything you press is a full pill. */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
   --radius-lg: var(--radius);
-  --radius-xl: var(--radius);
-  --radius-2xl: var(--radius);
-  --radius-3xl: var(--radius);
-  --radius-4xl: var(--radius);
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.5rem;
+  --radius-4xl: 2rem;
 
   --font-display: "Big Shoulders Display", "Archivo", ui-sans-serif, sans-serif;
   --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
@@ -134,7 +135,7 @@
 }
 
 :root {
-  --radius: 2px;
+  --radius: 0.875rem;
 
   --ground: #0c0c0d;
   --ink: #f2f0ea;
@@ -173,6 +174,13 @@
   --sidebar-accent-foreground: var(--ink);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--trim);
+
+  /* Frosted glass. One light source, from above: a bright top edge, a faint
+     full rim, a little bounce along the bottom. */
+  --glass-rim:
+    inset 0 1px 0 rgb(255 255 255 / 0.34), inset 0 0 0 1px rgb(255 255 255 / 0.12),
+    inset 0 -10px 18px -14px rgb(255 255 255 / 0.28);
+  --glass-lift: 0 14px 34px -14px rgb(0 0 0 / 0.6);
 
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -217,7 +225,9 @@
     background-color: var(--ground);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "tnum" 0;
+    font-feature-settings:
+      "ss01",
+      "tnum" 0;
     overscroll-behavior-y: none;
     overflow-x: clip;
   }
@@ -230,7 +240,6 @@
   :focus-visible {
     outline: 2px solid var(--trim);
     outline-offset: 3px;
-    border-radius: 0;
   }
 
   input,
@@ -252,6 +261,7 @@
   }
   ::-webkit-scrollbar-thumb {
     background: color-mix(in oklab, var(--ink) 24%, transparent);
+    border-radius: 99px;
   }
 }
 
@@ -273,27 +283,30 @@
   text-transform: uppercase;
 }
 
-/* Small uppercase label set in the text face, widely tracked. */
+/* Interface text: sentence case in the text face. The shouting is left to the wall type. */
 @utility label-xs {
   font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: 0.6875rem;
-  line-height: 1.1;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-weight: 500;
+  font-size: 0.8125rem;
+  line-height: 1.2;
 }
 
 @utility label-sm {
   font-family: var(--font-sans);
   font-weight: 600;
-  font-size: 0.8125rem;
-  line-height: 1.15;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.9375rem;
+  line-height: 1.2;
 }
 
 @utility tabular {
   font-variant-numeric: tabular-nums;
+}
+
+/* RevealLines masks. Display lines are set tighter than their own letters, so the
+   mask gets room above and below; the margin hands the space straight back. */
+.reveal-line-mask {
+  padding-block: 0.12em;
+  margin-block: -0.12em;
 }
 
 /* Wall word slots (see components/drop/wall-word.tsx). */
@@ -335,12 +348,12 @@
 @media (max-width: 767px) {
   .hero-wall {
     /* Vertical on phones so the word keeps its scale. Centred in the band between
-       the header bar (4rem) and the product console (~13rem), and sized so an
-       eight-letter word (~3.9em long) fits inside it on any phone height. */
+       the header bar (4.5rem) and the look counter (~14.75rem from the bottom), and
+       sized so an eight-letter word (~3.9em long) fits inside it on any phone height. */
     left: 27%;
-    top: calc(50% - 4rem);
+    top: calc(50% - 5.125rem);
     transform: translate(-50%, -50%) rotate(-90deg);
-    font-size: min(46vw, calc((100svh - 17rem) / 3.9));
+    font-size: min(46vw, calc((100svh - 19.75rem) / 3.9));
   }
 }
 
@@ -364,62 +377,173 @@
   filter: blur(6px);
 }
 
-/* Square, full-colour primary action that follows the look's trim. */
-@utility btn-trim {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  min-height: 3.25rem;
-  padding: 0 1.75rem;
-  background: var(--trim);
-  color: var(--on-trim);
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 0.8125rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  transition:
-    background-color 0.25s,
-    color 0.25s,
-    opacity 0.25s;
-  &:hover {
-    background: var(--ink);
-    color: var(--ground);
-  }
-  &:disabled {
-    cursor: not-allowed;
-    background: color-mix(in oklab, var(--ink) 12%, transparent);
-    color: color-mix(in oklab, var(--ink) 55%, transparent);
-  }
+/* Light from the look's trim, rising behind the hero console. It is what the
+   glass there bends; without colour behind it, frost reads as flat grey. */
+@utility hero-light {
+  background: radial-gradient(
+    75% 46% at 50% 106%,
+    color-mix(in oklab, var(--trim) 42%, transparent),
+    transparent 74%
+  );
 }
 
-@utility btn-line {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  min-height: 3.25rem;
-  padding: 0 1.5rem;
-  border: 1px solid color-mix(in oklab, var(--ink) 40%, transparent);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 0.8125rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+/* ---------- glass ----------
+   Only for things that float over moving content: header, hero controls, sheets.
+   A backdrop-filter inside another one sees nothing to blur, so controls that sit
+   on a sheet use glass-inset instead. */
+
+@utility glass {
+  background-color: color-mix(in oklab, var(--ink) 11%, transparent);
+  backdrop-filter: blur(22px) saturate(180%);
+  box-shadow: var(--glass-rim), var(--glass-lift);
+}
+
+/* Header bar and pinned actions: denser, so text holds over any section. */
+@utility glass-bar {
+  background-color: color-mix(in oklab, var(--ground) 68%, transparent);
+  backdrop-filter: blur(28px) saturate(180%);
+  box-shadow: var(--glass-rim), var(--glass-lift);
+}
+
+/* Full sheets: availability, bag, menu. */
+@utility glass-sheet {
+  background-color: color-mix(in oklab, var(--field) 76%, transparent);
+  backdrop-filter: blur(44px) saturate(170%);
+}
+
+/* A surface or control already sitting on glass. No blur of its own. */
+@utility glass-inset {
+  background-color: color-mix(in oklab, var(--ink) 8%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    inset 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+
+/* Press behaviour shared by every glass control. */
+@utility glass-press {
+  cursor: pointer;
   transition:
     background-color 0.25s,
     color 0.25s,
-    border-color 0.25s;
+    opacity 0.25s,
+    scale 0.35s var(--ease-out-expo);
   &:hover {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--ground);
+    background-color: color-mix(in oklab, var(--ink) 24%, transparent);
+  }
+  &:active {
+    scale: 0.96;
   }
   &:disabled {
     cursor: not-allowed;
     opacity: 0.4;
+    scale: 1;
+  }
+}
+
+/* Primary action: glass tinted with the look's trim. Kept near-opaque so the
+   label passes 4.5:1 whatever is behind it. */
+@utility btn-trim {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  border-radius: 99px;
+  background-color: color-mix(in oklab, var(--trim) 94%, transparent);
+  background-image: linear-gradient(rgb(255 255 255 / 0.26), rgb(255 255 255 / 0.04) 55%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    inset 0 0 0 1px rgb(255 255 255 / 0.16),
+    var(--glass-lift);
+  color: var(--on-trim);
+  font-family: var(--font-sans);
+  font-weight: 650;
+  font-size: 1rem;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  transition:
+    filter 0.25s,
+    scale 0.35s var(--ease-out-expo);
+  &:hover {
+    filter: brightness(1.12);
+  }
+  &:active {
+    scale: 0.97;
+  }
+  &:disabled {
+    cursor: not-allowed;
+    scale: 1;
+    filter: none;
+    background-image: none;
+    background-color: color-mix(in oklab, var(--ink) 12%, transparent);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+    color: color-mix(in oklab, var(--ink) 62%, transparent);
+  }
+}
+
+/* Secondary action: clear glass. */
+@utility btn-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3.25rem;
+  padding: 0 1.5rem;
+  border-radius: 99px;
+  background-color: color-mix(in oklab, var(--ink) 11%, transparent);
+  box-shadow: var(--glass-rim);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    scale 0.35s var(--ease-out-expo);
+  &:hover {
+    background-color: color-mix(in oklab, var(--ink) 24%, transparent);
+  }
+  &:active {
+    scale: 0.97;
+  }
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+    scale: 1;
+  }
+}
+
+/* Text inputs on a dark page. */
+@utility glass-field {
+  width: 100%;
+  padding: 0.95rem 1.15rem;
+  border-radius: var(--radius-2xl);
+  background-color: color-mix(in oklab, var(--ink) 8%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 18%, transparent);
+  color: var(--ink);
+  font-size: 1.0625rem;
+  transition: box-shadow 0.2s;
+  &::placeholder {
+    color: color-mix(in oklab, var(--ink) 62%, transparent);
+  }
+  &:focus {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+}
+
+/* "Reduce transparency" gets the same shapes as solid surfaces. */
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass-bar {
+    background-color: color-mix(in oklab, var(--ink) 14%, var(--ground));
+    backdrop-filter: none;
+  }
+  .glass-sheet {
+    background-color: var(--field);
+    backdrop-filter: none;
   }
 }
 
@@ -462,5 +586,10 @@ html.js-intro [data-intro] {
   *::before,
   *::after {
     scroll-behavior: auto !important;
+  }
+  .btn-trim:active,
+  .btn-line:active,
+  .glass-press:active {
+    scale: 1;
   }
 }

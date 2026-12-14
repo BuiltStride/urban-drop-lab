@@ -47,7 +47,7 @@ export function BagDrawer() {
           <Dialog.Portal forceMount>
             <Dialog.Overlay asChild forceMount>
               <motion.div
-                className="fixed inset-0 z-[75] bg-ground/70 backdrop-blur-[2px]"
+                className="fixed inset-0 z-[75] bg-ground/45"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -61,17 +61,17 @@ export function BagDrawer() {
               onCloseAutoFocus={bagFocus.restore}
             >
               <motion.aside
-                className="fixed inset-y-0 right-0 z-[76] flex w-full max-w-[30rem] flex-col bg-ground text-ink shadow-[-30px_0_80px_-20px_rgb(0_0_0/0.8)]"
-                initial={reduced ? { opacity: 0 } : { x: "100%" }}
+                className="glass-sheet fixed inset-y-2 right-2 z-[76] flex w-[calc(100%-1rem)] max-w-[30rem] flex-col overflow-hidden rounded-4xl text-ink shadow-[var(--glass-rim),-24px_24px_80px_-20px_rgb(0_0_0/0.75)] md:inset-y-4 md:right-4"
+                initial={reduced ? { opacity: 0 } : { x: "106%" }}
                 animate={reduced ? { opacity: 1 } : { x: 0 }}
-                exit={reduced ? { opacity: 0 } : { x: "100%" }}
+                exit={reduced ? { opacity: 0 } : { x: "106%" }}
                 transition={{ duration: reduced ? 0.2 : 0.6, ease: BEZIER.travel }}
               >
-                <div className="flex items-end justify-between gap-4 border-b border-ink/15 px-6 pt-[calc(1.5rem+var(--safe-top))] pb-5">
+                <div className="flex items-center justify-between gap-4 pt-[calc(1rem+var(--safe-top))] pr-4 pb-4 pl-6">
                   <Dialog.Title className="font-head text-5xl">
                     Bag <span className="tabular text-trim">{count}</span>
                   </Dialog.Title>
-                  <Dialog.Close className="-m-2 flex cursor-pointer items-center gap-2 p-2 label-xs text-ink/85 hover:text-ink">
+                  <Dialog.Close className="glass-inset glass-press label-xs flex h-11 items-center gap-2 rounded-full pr-4 pl-5 text-ink">
                     Close <X aria-hidden className="size-4" strokeWidth={1.75} />
                   </Dialog.Close>
                 </div>
@@ -104,7 +104,7 @@ export function BagDrawer() {
                             transition={{ duration: 0.35, ease: BEZIER.enter }}
                             className="flex gap-4 border-b border-ink/10 py-5"
                           >
-                            <div className="flex h-28 w-20 shrink-0 items-center justify-center bg-ink/5">
+                            <div className="flex h-28 w-20 shrink-0 items-center justify-center rounded-2xl bg-ink/8">
                               <img
                                 src={line.image.src}
                                 alt={line.image.alt}
@@ -128,12 +128,12 @@ export function BagDrawer() {
                                 {line.colorway} · Size {line.size}
                               </p>
                               <div className="mt-auto flex items-center justify-between pt-3">
-                                <div className="flex items-center border border-ink/25">
+                                <div className="glass-inset flex items-center rounded-full p-0.5">
                                   <button
                                     type="button"
                                     onClick={() => setQty(line.key, line.qty - 1)}
                                     aria-label={`Decrease quantity of ${line.name}, ${line.colorway}, size ${line.size}`}
-                                    className="flex size-9 cursor-pointer items-center justify-center hover:bg-ink hover:text-ground"
+                                    className="glass-press flex size-10 items-center justify-center rounded-full"
                                   >
                                     <Minus aria-hidden className="size-3.5" />
                                   </button>
@@ -148,7 +148,7 @@ export function BagDrawer() {
                                     onClick={() => setQty(line.key, line.qty + 1)}
                                     disabled={line.qty >= MAX_QTY}
                                     aria-label={`Increase quantity of ${line.name}, ${line.colorway}, size ${line.size}`}
-                                    className="flex size-9 cursor-pointer items-center justify-center hover:bg-ink hover:text-ground disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-ink"
+                                    className="glass-press flex size-10 items-center justify-center rounded-full"
                                   >
                                     <Plus aria-hidden className="size-3.5" />
                                   </button>
@@ -169,14 +169,14 @@ export function BagDrawer() {
                   )}
                 </div>
 
-                <div className="border-t border-ink/15 px-6 pt-5 pb-[calc(1.5rem+var(--safe-bottom))]">
+                <div className="border-t border-ink/12 px-6 pt-5 pb-[calc(1.5rem+var(--safe-bottom))]">
                   <div className="flex items-baseline justify-between">
                     <span className="label-sm text-ink/80">Subtotal</span>
                     <span className="font-head tabular text-3xl">
                       {subtotal ? formatMoney(subtotal) : "—"}
                     </span>
                   </div>
-                  <p className="mt-2 text-sm text-ink/65">
+                  <p className="mt-2 text-sm text-ink/75">
                     {drop.placeholders.prices ? "Preview prices. " : ""}Shipping and taxes are
                     calculated at checkout.
                   </p>

@@ -26,7 +26,7 @@ All GSAP plugins are registered once, client side only, in `src/motion/gsap.ts`.
 | `RollText` | Value change rolls through a character mask (counter, product name, bag count) |
 | `RevealLines` | SplitText lines rise through masks once on scroll |
 | `MaskImage` | Clip-path inset reveal from a side, inner image scales down; optional scrub |
-| `Marquee` | GSAP loop; scroll velocity speeds it up; pauses until the intro finishes |
+| `Marquee` | GSAP loop; scroll velocity speeds it up; pauses until the intro finishes and while a frosted sheet covers the page |
 | `Magnetic` | Element follows the pointer a little (fine pointers only) |
 | `useScrollParallax` | Scrubbed y offset |
 
