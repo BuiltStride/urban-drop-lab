@@ -1,41 +1,29 @@
-import { AnimatePresence, motion } from "framer-motion";
 import { useBag } from "@/lib/bag";
+import { RollText } from "@/motion/primitives";
 import { cn } from "@/lib/utils";
 
 export function BagButton({ className }: { className?: string }) {
-  const { count, openBag } = useBag();
-
+  const { count, openBag, hydrated } = useBag();
+  const shown = hydrated ? count : 0;
   return (
     <button
       type="button"
       onClick={openBag}
-      aria-label={count === 0 ? "Open bag, empty" : `Open bag, ${count} items`}
+      aria-label={shown === 0 ? "Bag, empty" : `Bag, ${shown} ${shown === 1 ? "item" : "items"}`}
       className={cn(
-        "label-xs group flex cursor-pointer items-center gap-2 text-muted-foreground transition-colors hover:text-foreground",
+        "label-xs glass-press flex h-11 items-center gap-2 rounded-full pr-2.5 pl-5 text-ink",
         className,
       )}
     >
       <span>Bag</span>
       <span
+        aria-hidden
         className={cn(
-          "relative flex h-5 min-w-5 items-center justify-center overflow-hidden rounded-full border px-1.5 transition-colors",
-          count > 0
-            ? "border-accent/70 bg-accent/15 text-foreground"
-            : "border-border/80 text-muted-foreground/70",
+          "tabular inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 transition-colors duration-300",
+          shown > 0 ? "bg-trim text-on-trim" : "bg-ink/15 text-ink",
         )}
       >
-        <AnimatePresence mode="popLayout" initial={false}>
-          <motion.span
-            key={count}
-            initial={{ y: -9, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: 9, opacity: 0 }}
-            transition={{ duration: 0.22 }}
-            className="font-mono text-[10px] tracking-normal"
-          >
-            {count}
-          </motion.span>
-        </AnimatePresence>
+        <RollText value={String(shown)} />
       </span>
     </button>
   );

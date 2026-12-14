@@ -7,39 +7,85 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import type { Product } from "@/lib/products";
+import { bagFocus } from "@/lib/focus-return";
+import { ACTIVE_DROP, getProduct, type Colorway, type Money, type Product } from "@/drops";
+
+/**
+ * The bag. Lines are stored on this device (localStorage) so a shopper can come
+ * back to them. On restore every line is re-read from the drop config, so a
+ * changed price or a removed product never survives from an old session. The
+ * backend still re-prices and validates stock when a checkout is created.
+ */
 
 export type BagLine = {
   key: string;
+  productId: string;
   slug: string;
   name: string;
-  price: number;
-  image: string;
+  colorwayId: string;
   colorway: string;
   size: string;
   qty: number;
+  unit: Money;
+  image: { src: string; alt: string; width: number; height: number };
 };
+
+type StoredLine = Pick<BagLine, "slug" | "colorwayId" | "size" | "qty">;
 
 type BagContextValue = {
   lines: BagLine[];
   count: number;
-  subtotal: number;
+  subtotal: Money | null;
   isOpen: boolean;
+  hydrated: boolean;
   openBag: () => void;
   closeBag: () => void;
-  addItem: (product: Product, size: string) => void;
+  addItem: (product: Product, colorway: Colorway, size: string, qty?: number) => void;
   removeLine: (key: string) => void;
   setQty: (key: string, qty: number) => void;
   clear: () => void;
 };
 
-const STORAGE_KEY = "sudiv.bag.v1";
-const MAX_QTY = 9;
-
+export const MAX_QTY = 5;
+const STORAGE_KEY = `gi.bag.${ACTIVE_DROP.id}.v1`;
 const BagContext = createContext<BagContextValue | null>(null);
 
-function lineKey(slug: string, size: string) {
-  return `${slug}::${size}`;
+function lineKey(slug: string, colorwayId: string, size: string) {
+  return `${slug}::${colorwayId}::${size}`;
+}
+
+function buildLine(product: Product, colorway: Colorway, size: string, qty: number): BagLine {
+  return {
+    key: lineKey(product.slug, colorway.id, size),
+    productId: product.id,
+    slug: product.slug,
+    name: product.name,
+    colorwayId: colorway.id,
+    colorway: colorway.name,
+    size,
+    qty: Math.max(1, Math.min(MAX_QTY, qty)),
+    unit: product.price,
+    image: colorway.media.front,
+  };
+}
+
+function restore(raw: unknown): BagLine[] {
+  if (!Array.isArray(raw)) return [];
+  const out: BagLine[] = [];
+  for (const item of raw as Partial<StoredLine>[]) {
+    if (!item || typeof item.slug !== "string" || typeof item.colorwayId !== "string") continue;
+    const product = getProduct(item.slug);
+    const colorway = product?.colorways.find((c) => c.id === item.colorwayId);
+    if (
+      !product ||
+      !colorway ||
+      typeof item.size !== "string" ||
+      !product.sizes.includes(item.size)
+    )
+      continue;
+    out.push(buildLine(product, colorway, item.size, Number(item.qty) || 1));
+  }
+  return out;
 }
 
 export function BagProvider({ children }: { children: ReactNode }) {
@@ -47,24 +93,11 @@ export function BagProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const [hydrated, setHydrated] = useState(false);
 
-  // Restore after mount so SSR markup and the first client render agree.
+  // Restore after mount so server markup and the first client render agree.
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed: unknown = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          setLines(
-            parsed.filter(
-              (line): line is BagLine =>
-                !!line &&
-                typeof line === "object" &&
-                typeof (line as BagLine).key === "string" &&
-                typeof (line as BagLine).qty === "number",
-            ),
-          );
-        }
-      }
+      if (raw) setLines(restore(JSON.parse(raw)));
     } catch {
       // A corrupt bag is not worth breaking the page over.
     }
@@ -74,65 +107,65 @@ export function BagProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!hydrated) return;
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(lines));
+      const stored: StoredLine[] = lines.map(({ slug, colorwayId, size, qty }) => ({
+        slug,
+        colorwayId,
+        size,
+        qty,
+      }));
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
     } catch {
-      // Storage can be full or blocked; the bag still works for this session.
+      // Storage may be full or blocked; the bag still works for this visit.
     }
   }, [lines, hydrated]);
 
-  const openBag = useCallback(() => setIsOpen(true), []);
+  const openBag = useCallback(() => {
+    bagFocus.remember();
+    setIsOpen(true);
+  }, []);
   const closeBag = useCallback(() => setIsOpen(false), []);
 
-  const addItem = useCallback((product: Product, size: string) => {
-    const key = lineKey(product.slug, size);
+  const addItem = useCallback((product: Product, colorway: Colorway, size: string, qty = 1) => {
+    const key = lineKey(product.slug, colorway.id, size);
     setLines((current) => {
-      const existing = current.find((line) => line.key === key);
+      const existing = current.find((l) => l.key === key);
       if (existing) {
-        return current.map((line) =>
-          line.key === key ? { ...line, qty: Math.min(MAX_QTY, line.qty + 1) } : line,
+        return current.map((l) =>
+          l.key === key ? { ...l, qty: Math.min(MAX_QTY, l.qty + qty) } : l,
         );
       }
-      return [
-        ...current,
-        {
-          key,
-          slug: product.slug,
-          name: product.name,
-          price: product.price,
-          image: product.image,
-          colorway: product.colorway,
-          size,
-          qty: 1,
-        },
-      ];
+      return [...current, buildLine(product, colorway, size, qty)];
     });
-    setIsOpen(true);
   }, []);
 
   const removeLine = useCallback((key: string) => {
-    setLines((current) => current.filter((line) => line.key !== key));
+    setLines((current) => current.filter((l) => l.key !== key));
   }, []);
 
   const setQty = useCallback((key: string, qty: number) => {
     setLines((current) =>
       qty < 1
-        ? current.filter((line) => line.key !== key)
-        : current.map((line) =>
-            line.key === key ? { ...line, qty: Math.min(MAX_QTY, qty) } : line,
-          ),
+        ? current.filter((l) => l.key !== key)
+        : current.map((l) => (l.key === key ? { ...l, qty: Math.min(MAX_QTY, qty) } : l)),
     );
   }, []);
 
   const clear = useCallback(() => setLines([]), []);
 
   const value = useMemo<BagContextValue>(() => {
-    const count = lines.reduce((sum, line) => sum + line.qty, 0);
-    const subtotal = lines.reduce((sum, line) => sum + line.price * line.qty, 0);
+    const count = lines.reduce((sum, l) => sum + l.qty, 0);
+    const currency = lines[0]?.unit.currency;
+    const mixed = lines.some((l) => l.unit.currency !== currency);
+    const subtotal =
+      currency && !mixed
+        ? { amount: lines.reduce((s, l) => s + l.unit.amount * l.qty, 0), currency }
+        : null;
     return {
       lines,
       count,
       subtotal,
       isOpen,
+      hydrated,
       openBag,
       closeBag,
       addItem,
@@ -140,13 +173,13 @@ export function BagProvider({ children }: { children: ReactNode }) {
       setQty,
       clear,
     };
-  }, [lines, isOpen, openBag, closeBag, addItem, removeLine, setQty, clear]);
+  }, [lines, isOpen, hydrated, openBag, closeBag, addItem, removeLine, setQty, clear]);
 
   return <BagContext.Provider value={value}>{children}</BagContext.Provider>;
 }
 
 export function useBag(): BagContextValue {
-  const context = useContext(BagContext);
-  if (!context) throw new Error("useBag must be used inside <BagProvider>");
-  return context;
+  const ctx = useContext(BagContext);
+  if (!ctx) throw new Error("useBag must be used inside <BagProvider>");
+  return ctx;
 }

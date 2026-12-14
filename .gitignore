@@ -31,3 +31,8 @@ src/tailwind.config.vibe.json
 *.njsproj
 *.sln
 *.sw?
+
+# Playwright
+tests/e2e/.results/
+tests/e2e/.report/
+tests/e2e/__screens__/
